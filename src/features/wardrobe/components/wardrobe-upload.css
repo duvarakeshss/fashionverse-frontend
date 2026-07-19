@@ -1,0 +1,439 @@
+/* ============================================
+   WARDROBE UPLOAD — PREMIUM UPLOAD EXPERIENCE
+   Consistent with the FashionVerse design system.
+   ============================================ */
+
+/* ─── Page Layout ─── */
+
+.wu-page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.wu-page__header {
+  margin-bottom: 32px;
+}
+
+.wu-page__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+  line-height: 1.2;
+}
+
+.wu-page__subtitle {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+/* ─── Category Selector ─── */
+
+.wu-categories {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.wu-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+  font-family: var(--font-sans);
+}
+
+.wu-category:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-foreground);
+}
+
+.wu-category--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.wu-category__emoji {
+  font-size: 0.875rem;
+}
+
+/* ─── Drop Zone ─── */
+
+.wu-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all 250ms ease;
+  text-align: center;
+  min-height: 220px;
+}
+
+.wu-dropzone:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+}
+
+.wu-dropzone--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+  border-style: solid;
+  transform: scale(1.005);
+}
+
+.wu-dropzone__icon {
+  width: 40px;
+  height: 40px;
+  color: var(--color-muted);
+  opacity: 0.6;
+  transition: color 200ms ease;
+}
+
+.wu-dropzone:hover .wu-dropzone__icon,
+.wu-dropzone--active .wu-dropzone__icon {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.wu-dropzone__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.wu-dropzone__hint {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.wu-dropzone__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.wu-dropzone__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 150ms ease;
+}
+
+.wu-dropzone__btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.wu-dropzone__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ─── File Grid ─── */
+
+.wu-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.wu-grid-count {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.wu-grid-count__number {
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+.wu-grid-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wu-grid-action {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  transition: color 150ms ease;
+}
+
+.wu-grid-action:hover {
+  color: var(--color-foreground);
+}
+
+.wu-grid-action--danger:hover {
+  color: var(--color-error);
+}
+
+.wu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+/* ─── File Card ─── */
+
+.wu-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color 200ms ease;
+}
+
+.wu-card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.wu-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Remove button */
+.wu-card__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: hsl(0 0% 0% / 0.65);
+  backdrop-filter: blur(4px);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(0 0% 100%);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.wu-card:hover .wu-card__remove {
+  opacity: 1;
+}
+
+.wu-card__remove svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Progress overlay */
+.wu-card__progress-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: hsl(0 0% 0% / 0.55);
+  backdrop-filter: blur(2px);
+  gap: 8px;
+}
+
+.wu-card__progress-ring {
+  width: 36px;
+  height: 36px;
+}
+
+.wu-card__progress-track {
+  fill: none;
+  stroke: hsl(0 0% 100% / 0.2);
+  stroke-width: 2;
+}
+
+.wu-card__progress-fill {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 200ms ease;
+}
+
+.wu-card__progress-text {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: hsl(0 0% 100%);
+}
+
+/* Status badges */
+.wu-card__badge {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.wu-card__badge--success {
+  background: hsl(152 55% 42% / 0.85);
+  color: hsl(0 0% 100%);
+}
+
+.wu-card__badge--error {
+  background: hsl(0 72% 55% / 0.85);
+  color: hsl(0 0% 100%);
+  cursor: pointer;
+}
+
+.wu-card__badge--error:hover {
+  background: hsl(0 72% 48% / 0.9);
+}
+
+/* Add more card */
+.wu-card--add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  border-style: dashed;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 200ms ease;
+  background: transparent;
+}
+
+.wu-card--add:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-muted);
+}
+
+.wu-card--add svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ─── Overall Progress Bar ─── */
+
+.wu-progress-bar {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.wu-progress-bar__track {
+  width: 100%;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.wu-progress-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  transition: width 300ms ease;
+}
+
+.wu-progress-bar__label {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ─── Empty state success ─── */
+
+.wu-success {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.wu-success__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-success);
+  margin: 0 auto 16px;
+}
+
+.wu-success__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.wu-success__text {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 480px) {
+  .wu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .wu-dropzone {
+    padding: 32px 16px;
+    min-height: 180px;
+  }
+
+  .wu-page__title {
+    font-size: 1.5rem;
+  }
+
+  .wu-card__remove {
+    opacity: 1;
+  }
+}

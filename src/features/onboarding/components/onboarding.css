@@ -1,0 +1,559 @@
+/* ============================================
+   ONBOARDING DESIGN SYSTEM
+   Premium styles for the styling journey.
+   ============================================ */
+
+/* ─── Layout ─── */
+
+.onboarding-layout {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: hsl(0 0% 4%);
+  color: hsl(40 15% 90%);
+  position: relative;
+  overflow: hidden;
+}
+
+.onboarding-layout__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    hsl(38 22% 14% / 0.4) 0%,
+    transparent 65%
+  );
+}
+
+.onboarding-layout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  position: relative;
+  z-index: 10;
+}
+
+.onboarding-layout__wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: hsl(40 15% 60%);
+}
+
+.onboarding-layout__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 40px;
+  position: relative;
+  z-index: 5;
+}
+
+.onboarding-layout__inner {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ─── Progress Dots ─── */
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-dots__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid hsl(38 30% 40% / 0.4);
+  background: transparent;
+  transition: border-color 0.3s ease;
+}
+
+.progress-dots__dot--filled {
+  border-color: hsl(38 60% 62%);
+  background: hsl(38 60% 62%);
+}
+
+.progress-dots__dot--current {
+  border-color: hsl(38 60% 62%);
+  background: hsl(38 60% 62%);
+  box-shadow: 0 0 8px hsl(38 60% 62% / 0.35);
+}
+
+/* ─── Selection Pill ─── */
+
+.selection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid hsl(0 0% 20%);
+  background: hsl(0 0% 8%);
+  color: hsl(40 10% 70%);
+  font-size: 13px;
+  font-weight: 450;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.25s cubic-bezier(0.22, 1.0, 0.36, 1.0);
+  white-space: nowrap;
+}
+
+.selection-pill:hover {
+  border-color: hsl(0 0% 28%);
+  background: hsl(0 0% 12%);
+}
+
+.selection-pill--selected {
+  border-color: hsl(38 50% 52%);
+  background: hsl(38 40% 14%);
+  color: hsl(38 30% 82%);
+  font-weight: 500;
+}
+
+.selection-pill--dimmed {
+  opacity: 0.35;
+}
+
+.selection-pill__emoji {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ─── Palette Card ─── */
+
+.palette-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1.5px solid hsl(0 0% 16%);
+  background: hsl(0 0% 7%);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1.0, 0.36, 1.0);
+}
+
+.palette-card:hover {
+  border-color: hsl(0 0% 22%);
+  transform: translateY(-1px);
+}
+
+.palette-card--selected {
+  border-color: hsl(38 50% 50%);
+  box-shadow: 0 0 16px hsl(38 50% 50% / 0.12);
+}
+
+.palette-card__swatches {
+  display: flex;
+  height: 36px;
+  transition: filter 0.3s ease;
+}
+
+.palette-card:not(.palette-card--selected) .palette-card__swatches {
+  filter: saturate(0.3) brightness(0.7);
+}
+
+.palette-card--selected .palette-card__swatches {
+  filter: saturate(1) brightness(1);
+}
+
+.palette-card__swatch {
+  flex: 1;
+}
+
+.palette-card__label {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(40 10% 55%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.palette-card--selected .palette-card__label {
+  color: hsl(38 30% 75%);
+}
+
+.palette-card__check {
+  width: 14px;
+  height: 14px;
+  color: hsl(38 60% 62%);
+}
+
+/* ─── Budget Tier ─── */
+
+.budget-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid hsl(0 0% 16%);
+  background: hsl(0 0% 7%);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1.0, 0.36, 1.0);
+  text-align: center;
+  gap: 4px;
+}
+
+.budget-tier:hover {
+  border-color: hsl(0 0% 24%);
+}
+
+.budget-tier--selected {
+  border-color: hsl(38 50% 50%);
+  background: hsl(38 40% 10%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px hsl(0 0% 0% / 0.3);
+}
+
+.budget-tier__range {
+  font-size: 13px;
+  font-weight: 500;
+  color: hsl(40 10% 75%);
+}
+
+.budget-tier__vibe {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(40 10% 45%);
+}
+
+.budget-tier--selected .budget-tier__vibe {
+  color: hsl(38 40% 65%);
+}
+
+/* ─── Upload Zone ─── */
+
+.upload-zone {
+  border: 2px dashed hsl(0 0% 18%);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 220px;
+  background: hsl(0 0% 5%);
+}
+
+.upload-zone:hover {
+  border-color: hsl(38 30% 40%);
+  background: hsl(0 0% 7%);
+}
+
+.upload-zone--active {
+  border-color: hsl(38 60% 62%);
+  background: hsl(38 40% 6%);
+}
+
+.upload-zone__icon {
+  width: 40px;
+  height: 40px;
+  color: hsl(40 10% 40%);
+  margin-bottom: 12px;
+}
+
+.upload-zone__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: hsl(40 10% 75%);
+  margin-bottom: 6px;
+}
+
+.upload-zone__hint {
+  font-size: 12px;
+  color: hsl(40 10% 40%);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* Upload grid */
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 10px;
+}
+
+.upload-grid__item {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid hsl(0 0% 14%);
+}
+
+.upload-grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-grid__remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: hsl(0 0% 0% / 0.7);
+  color: hsl(0 0% 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border: none;
+  padding: 0;
+}
+
+.upload-grid__item:hover .upload-grid__remove {
+  opacity: 1;
+}
+
+.upload-grid__add {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1.5px dashed hsl(0 0% 20%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: hsl(40 10% 40%);
+  font-size: 11px;
+  gap: 4px;
+  padding: 0;
+}
+
+.upload-grid__add:hover {
+  border-color: hsl(38 30% 45%);
+  color: hsl(38 30% 65%);
+}
+
+/* Shimmer */
+.upload-grid__shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(0 0% 20% / 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Onboarding Actions ─── */
+
+.onboarding-actions {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.onboarding-actions__primary {
+  width: 100%;
+  max-width: 340px;
+}
+
+.onboarding-actions__skip {
+  font-size: 12px;
+  color: hsl(40 10% 40%);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+}
+
+.onboarding-actions__skip:hover {
+  color: hsl(40 10% 60%);
+}
+
+/* ─── Section headers ─── */
+
+.onboarding-section__label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: hsl(40 10% 50%);
+  margin-bottom: 10px;
+}
+
+/* ─── Helper & feedback text ─── */
+
+.onboarding-helper {
+  font-size: 11px;
+  color: hsl(40 10% 40%);
+  margin-top: 8px;
+}
+
+.onboarding-feedback {
+  font-size: 12px;
+  color: hsl(38 40% 60%);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ─── Counter ─── */
+
+.upload-counter {
+  font-size: 13px;
+  color: hsl(40 10% 55%);
+  margin-bottom: 12px;
+}
+
+.upload-counter__number {
+  color: hsl(38 40% 68%);
+  font-weight: 600;
+}
+
+/* ─── Encouragement ─── */
+
+.upload-encouragement {
+  font-size: 12px;
+  color: hsl(38 35% 58%);
+  text-align: center;
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* ─── Autosave indicator ─── */
+
+.autosave-badge {
+  font-size: 10px;
+  color: hsl(40 10% 35%);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.autosave-badge__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: hsl(152 45% 45%);
+}
+
+/* ─── Ready screen ─── */
+
+.ready-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+  position: relative;
+}
+
+.ready-screen__spotlight {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    hsl(38 30% 30% / 0.25) 0%,
+    hsl(38 20% 20% / 0.08) 40%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.ready-screen__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ready-screen__particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: hsl(38 40% 55% / 0.25);
+}
+
+/* ─── Welcome screen ─── */
+
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 55vh;
+}
+
+.welcome-screen__logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid hsl(0 0% 18%);
+  background: hsl(0 0% 8%);
+  margin-bottom: 28px;
+  color: hsl(38 50% 58%);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .progress-dots__dot--current {
+    box-shadow: none;
+  }
+
+  .upload-grid__shimmer {
+    animation: none;
+  }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .onboarding-layout__header {
+    padding: 16px 20px;
+  }
+
+  .onboarding-layout__content {
+    padding: 0 16px 32px;
+  }
+
+  .palette-card__swatches {
+    height: 28px;
+  }
+
+  .upload-zone {
+    padding: 32px 16px;
+    min-height: 180px;
+  }
+}

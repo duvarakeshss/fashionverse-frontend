@@ -1,0 +1,476 @@
+/* ============================================
+   DASHBOARD — PREMIUM LUXURY LAYOUT
+   Consistent with the FashionVerse design system.
+   ============================================ */
+
+/* ─── Page ─── */
+
+.dash {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 24px;
+}
+
+/* ─── Welcome Section ─── */
+
+.dash-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dash-welcome__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dash-welcome__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.dash-welcome__avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+}
+
+.dash-welcome__text h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+  line-height: 1.2;
+}
+
+.dash-welcome__date {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.dash-welcome__logout {
+  flex-shrink: 0;
+}
+
+/* ─── Section Header ─── */
+
+.dash-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dash-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dash-section__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.dash-section__link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  padding: 0;
+}
+
+.dash-section__link:hover {
+  color: var(--color-accent);
+}
+
+/* ─── Outfit Card ─── */
+
+.dash-outfit {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+  min-height: 160px;
+}
+
+.dash-outfit:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-outfit__item {
+  flex: 1;
+  position: relative;
+  min-height: 160px;
+  background: var(--color-surface);
+}
+
+.dash-outfit__item + .dash-outfit__item {
+  border-left: 1px solid var(--color-border);
+}
+
+.dash-outfit__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dash-outfit__label {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: hsl(0 0% 100% / 0.85);
+  background: hsl(0 0% 0% / 0.5);
+  backdrop-filter: blur(4px);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.dash-outfit__empty-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.dash-outfit__empty-slot svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.4;
+}
+
+.dash-outfit__season {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.dash-outfit__season svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ─── Empty outfit ─── */
+
+.dash-outfit--empty {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.dash-outfit--empty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--color-muted);
+  opacity: 0.4;
+}
+
+.dash-outfit--empty p {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  max-width: 240px;
+  line-height: 1.5;
+}
+
+/* ─── Quick Actions Grid ─── */
+
+.dash-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.dash-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 180ms ease;
+  color: var(--color-foreground);
+}
+
+.dash-action:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-surface);
+}
+
+.dash-action__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 180ms ease;
+}
+
+.dash-action:hover .dash-action__icon {
+  background: var(--color-accent-muted);
+}
+
+.dash-action__icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-muted);
+  transition: color 180ms ease;
+}
+
+.dash-action:hover .dash-action__icon svg {
+  color: var(--color-accent);
+}
+
+.dash-action__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ─── Wardrobe Summary ─── */
+
+.dash-wardrobe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.dash-wardrobe-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 8px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  text-align: center;
+}
+
+.dash-wardrobe-stat__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-wardrobe-stat__icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-muted);
+}
+
+.dash-wardrobe-stat__icon--filled svg {
+  color: var(--color-success);
+}
+
+.dash-wardrobe-stat__icon--empty svg {
+  color: var(--color-muted);
+  opacity: 0.4;
+}
+
+.dash-wardrobe-stat__label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--color-foreground);
+}
+
+.dash-wardrobe-stat__status {
+  font-size: 0.625rem;
+  color: var(--color-muted);
+}
+
+/* ─── Activity Feed ─── */
+
+.dash-activity-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 16px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.dash-activity-empty svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-muted);
+  opacity: 0.35;
+}
+
+.dash-activity-empty p {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+/* ─── Skeleton Loaders ─── */
+
+.dash-skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-hover) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: dash-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes dash-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.dash-skeleton--text {
+  height: 14px;
+  width: 120px;
+}
+
+.dash-skeleton--title {
+  height: 28px;
+  width: 200px;
+}
+
+.dash-skeleton--avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+}
+
+.dash-skeleton--outfit {
+  height: 160px;
+  border-radius: var(--radius-xl);
+}
+
+.dash-skeleton--action {
+  height: 64px;
+  border-radius: var(--radius-lg);
+}
+
+.dash-skeleton--stat {
+  height: 88px;
+  border-radius: var(--radius-lg);
+}
+
+/* ─── Error State ─── */
+
+.dash-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-error-muted);
+  background: var(--color-error-muted);
+}
+
+.dash-error svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-error);
+  flex-shrink: 0;
+}
+
+.dash-error__text {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--color-foreground);
+}
+
+.dash-error__retry {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  padding: 4px 8px;
+}
+
+.dash-error__retry:hover {
+  text-decoration: underline;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 640px) {
+  .dash-welcome__text h1 {
+    font-size: 1.25rem;
+  }
+
+  .dash-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash-wardrobe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dash-outfit {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .dash-outfit__item {
+    min-height: 120px;
+  }
+
+  .dash-outfit__item + .dash-outfit__item {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+}

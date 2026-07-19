@@ -1,0 +1,326 @@
+/* ============================================
+   CLOSET — WARDROBE MANAGEMENT PAGE
+   Premium layout for browsing uploaded items.
+   ============================================ */
+
+/* ─── Page ─── */
+
+.closet {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+/* ─── Header ─── */
+
+.closet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.closet-header__left h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+}
+
+.closet-header__subtitle {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* ─── Category Pills ─── */
+
+.closet-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.closet-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 180ms ease;
+}
+
+.closet-pill:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-foreground);
+}
+
+.closet-pill--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.closet-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.closet-pill__count {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closet-pill--active .closet-pill__count {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* ─── Grid ─── */
+
+.closet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+/* ─── Item Card ─── */
+
+.closet-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background: var(--color-surface);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+  cursor: pointer;
+}
+
+.closet-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.closet-card__image-wrap {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.closet-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 300ms ease;
+}
+
+.closet-card:hover .closet-card__img {
+  transform: scale(1.03);
+}
+
+.closet-card__info {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.closet-card__category {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.closet-card__brand {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+
+.closet-card__date {
+  font-size: 0.625rem;
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+
+/* ─── Stats Bar ─── */
+
+.closet-stats {
+  display: flex;
+  gap: 1px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.closet-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  background: var(--color-background);
+  text-align: center;
+}
+
+.closet-stat__number {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+.closet-stat__label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--color-muted);
+}
+
+/* ─── Empty State ─── */
+
+.closet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.closet-empty svg {
+  width: 40px;
+  height: 40px;
+  color: var(--color-muted);
+  opacity: 0.3;
+}
+
+.closet-empty__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.closet-empty__text {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+/* ─── Error State ─── */
+
+.closet-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-error-muted);
+  background: var(--color-error-muted);
+}
+
+.closet-error svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-error);
+  flex-shrink: 0;
+}
+
+.closet-error__text {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--color-foreground);
+}
+
+.closet-error__retry {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  padding: 4px 8px;
+}
+
+.closet-error__retry:hover {
+  text-decoration: underline;
+}
+
+/* ─── Skeletons ─── */
+
+.closet-skeleton {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-hover) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: closet-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes closet-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.closet-skeleton--card {
+  aspect-ratio: 3 / 5;
+}
+
+.closet-skeleton--stats {
+  height: 72px;
+  border-radius: var(--radius-lg);
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 640px) {
+  .closet-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .closet-header__left h1 {
+    font-size: 1.25rem;
+  }
+
+  .closet-card__info {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .closet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

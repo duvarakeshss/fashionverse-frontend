@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './animations.css';
+
+/* ============================================
+   FASHIONVERSE DESIGN SYSTEM
+   Premium Design Tokens
+   ============================================ */
+
+@theme {
+  /* ---- Typography ---- */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ---- Colors: Light Mode (Default) ---- */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(0 0% 5%);
+  --color-surface: hsl(40 10% 98%);
+  --color-surface-hover: hsl(40 8% 95%);
+  --color-surface-active: hsl(40 6% 92%);
+  --color-muted: hsl(0 0% 45%);
+  --color-muted-foreground: hsl(0 0% 55%);
+  --color-border: hsl(40 10% 90%);
+  --color-border-hover: hsl(40 8% 82%);
+  --color-ring: hsl(38 60% 62%);
+  --color-input: hsl(40 10% 90%);
+
+  /* Accent — Warm Charcoal to Ivory Gold */
+  --color-primary: hsl(35 25% 18%);
+  --color-primary-foreground: hsl(40 20% 96%);
+  --color-primary-hover: hsl(35 25% 25%);
+  --color-secondary: hsl(40 15% 94%);
+  --color-secondary-foreground: hsl(35 25% 18%);
+  --color-secondary-hover: hsl(40 12% 88%);
+  --color-accent: hsl(38 60% 62%);
+  --color-accent-foreground: hsl(35 30% 12%);
+  --color-accent-hover: hsl(38 60% 55%);
+  --color-accent-muted: hsl(38 40% 90%);
+
+  /* Semantic Colors */
+  --color-success: hsl(152 55% 42%);
+  --color-success-foreground: hsl(0 0% 100%);
+  --color-success-muted: hsl(152 40% 94%);
+  --color-warning: hsl(38 92% 55%);
+  --color-warning-foreground: hsl(38 80% 12%);
+  --color-warning-muted: hsl(38 70% 94%);
+  --color-error: hsl(0 72% 55%);
+  --color-error-foreground: hsl(0 0% 100%);
+  --color-error-muted: hsl(0 60% 96%);
+  --color-info: hsl(210 80% 55%);
+  --color-info-foreground: hsl(0 0% 100%);
+  --color-info-muted: hsl(210 60% 96%);
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.04);
+  --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.06), 0 1px 2px hsl(0 0% 0% / 0.04);
+  --shadow-md: 0 4px 6px hsl(0 0% 0% / 0.06), 0 2px 4px hsl(0 0% 0% / 0.04);
+  --shadow-lg: 0 10px 15px hsl(0 0% 0% / 0.08), 0 4px 6px hsl(0 0% 0% / 0.04);
+  --shadow-xl: 0 20px 25px hsl(0 0% 0% / 0.10), 0 8px 10px hsl(0 0% 0% / 0.04);
+  --shadow-2xl: 0 25px 50px hsl(0 0% 0% / 0.15);
+  --shadow-glow: 0 0 20px hsl(38 60% 62% / 0.15);
+  --shadow-glow-lg: 0 0 40px hsl(38 60% 62% / 0.25);
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* ---- Animation Durations ---- */
+  --duration-instant: 75ms;
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-glacial: 1000ms;
+
+  /* ---- Z-Index Scale ---- */
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-popover: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+/* ============================================
+   DARK MODE OVERRIDES
+   ============================================ */
+
+.dark {
+  --color-background: hsl(0 0% 5%);
+  --color-foreground: hsl(0 0% 95%);
+  --color-surface: hsl(0 0% 9%);
+  --color-surface-hover: hsl(0 0% 13%);
+  --color-surface-active: hsl(0 0% 16%);
+  --color-muted: hsl(0 0% 50%);
+  --color-muted-foreground: hsl(0 0% 60%);
+  --color-border: hsl(0 0% 16%);
+  --color-border-hover: hsl(0 0% 22%);
+  --color-input: hsl(0 0% 16%);
+
+  --color-primary: hsl(40 20% 90%);
+  --color-primary-foreground: hsl(0 0% 5%);
+  --color-primary-hover: hsl(40 18% 82%);
+  --color-secondary: hsl(0 0% 14%);
+  --color-secondary-foreground: hsl(0 0% 90%);
+  --color-secondary-hover: hsl(0 0% 18%);
+  --color-accent-muted: hsl(38 30% 16%);
+
+  --color-success-muted: hsl(152 30% 12%);
+  --color-warning-muted: hsl(38 50% 12%);
+  --color-error-muted: hsl(0 40% 12%);
+  --color-info-muted: hsl(210 40% 12%);
+
+  --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.2);
+  --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.3), 0 1px 2px hsl(0 0% 0% / 0.2);
+  --shadow-md: 0 4px 6px hsl(0 0% 0% / 0.3), 0 2px 4px hsl(0 0% 0% / 0.2);
+  --shadow-lg: 0 10px 15px hsl(0 0% 0% / 0.35), 0 4px 6px hsl(0 0% 0% / 0.2);
+  --shadow-xl: 0 20px 25px hsl(0 0% 0% / 0.4), 0 8px 10px hsl(0 0% 0% / 0.2);
+  --shadow-2xl: 0 25px 50px hsl(0 0% 0% / 0.5);
+  --shadow-glow: 0 0 20px hsl(38 60% 62% / 0.1);
+  --shadow-glow-lg: 0 0 40px hsl(38 60% 62% / 0.18);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ============================================
+   FOCUS STYLES
+   ============================================ */
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+
+::selection {
+  background-color: hsl(38 60% 62% / 0.2);
+  color: var(--color-foreground);
+}
+
+/* ============================================
+   SCREEN READER ONLY
+   ============================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
