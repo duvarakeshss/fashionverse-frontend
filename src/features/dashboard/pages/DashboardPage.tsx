@@ -58,10 +58,9 @@ function SeasonIcon({ season }: { season: string }) {
   return <CloudRain size={14} />;
 }
 
-/** Build the full image URL from a backend path. */
+/** Build full URL from a path that may already be absolute (e.g. profile_image from backend validator). */
 function imageUrl(path: string): string {
   const base = API_CONFIG.BASE_URL.replace('/api/v1', '');
-  // Backend stores paths like 'wardrobe/3/top/...' but serves at /uploads/
   if (path.startsWith('http')) return path;
   const normalized = path.startsWith('/uploads/') || path.startsWith('uploads/')
     ? path
@@ -237,7 +236,7 @@ const OutfitCard = memo(function OutfitCard({
             {item ? (
               <>
                 <img
-                  src={imageUrl(item.image_path)}
+                  src={item.image_url || imageUrl(item.image_path)}
                   alt={CATEGORY_LABELS[key]}
                   className="dash-outfit__img"
                   loading="lazy"

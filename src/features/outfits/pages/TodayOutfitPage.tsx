@@ -121,7 +121,7 @@ const OutfitPiece = memo(function OutfitPiece({
       variants={FADE_UP}
     >
       <img
-        src={imageUrl(item.image_path)}
+        src={item.image_url || imageUrl(item.image_path)}
         alt={CATEGORY_LABELS[category] ?? category}
         className="outfit-piece__img"
         loading="lazy"

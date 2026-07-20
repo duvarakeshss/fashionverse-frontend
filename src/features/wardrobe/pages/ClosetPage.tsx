@@ -7,7 +7,6 @@ import {
   Footprints,
   Watch,
   AlertCircle,
-  RefreshCw,
   LayoutGrid,
 } from 'lucide-react';
 import { useClosetItems } from '../hooks/useClosetItems';
@@ -48,9 +47,14 @@ const CATEGORY_PILLS: CategoryPill[] = [
   { key: 'accessories', label: 'Accessories', icon: <Watch size={14} /> },
 ];
 
-/** Build full image URL from backend path. */
-function imageUrl(path: string): string {
+/** Resolve the best available image src for a wardrobe item.
+ * Prefers `image_url` (full public URL set by backend) with fallback
+ * to reconstructing from `image_path` for items cached before this change. */
+function resolveImageSrc(item: WardrobeItem): string {
+  if (item.image_url) return item.image_url;
+  // Legacy fallback: reconstruct from relative path
   const base = API_CONFIG.BASE_URL.replace('/api/v1', '');
+  const path = item.image_path;
   if (path.startsWith('http')) return path;
   const normalized =
     path.startsWith('/uploads/') || path.startsWith('uploads/')
@@ -104,7 +108,7 @@ const ItemCard = memo(function ItemCard({ item }: { item: WardrobeItem }) {
     <motion.div className="closet-card" variants={FADE_UP} layout>
       <div className="closet-card__image-wrap">
         <img
-          src={imageUrl(item.image_path)}
+          src={resolveImageSrc(item)}
           alt={categoryLabels[item.category] ?? item.category}
           className="closet-card__img"
           loading="lazy"

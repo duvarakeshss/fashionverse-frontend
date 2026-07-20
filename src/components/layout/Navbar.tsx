@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Bell, Search, Menu } from 'lucide-react';
+import { Bell, Search, Menu, LogOut } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/auth.context';
 import { ROUTES } from '@/constants/routes';
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
  * Mobile: Menu button + logo + notifications.
  */
 export function Navbar() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
     <header
@@ -85,6 +85,16 @@ export function Navbar() {
             {user?.name?.charAt(0)?.toUpperCase() ?? 'U'}
           </div>
         </Link>
+
+        {/* Logout button */}
+        <button
+          onClick={logout}
+          className="text-muted hover:text-foreground hover:bg-surface rounded-lg p-2 transition-all"
+          aria-label="Log out"
+          title="Log out"
+        >
+          <LogOut className="h-5 w-5" />
+        </button>
       </div>
     </header>
   );

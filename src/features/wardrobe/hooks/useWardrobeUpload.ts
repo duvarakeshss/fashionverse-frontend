@@ -113,20 +113,24 @@ export function useWardrobeUpload() {
           setItems((latest) => {
             const stillPending = latest.filter((i) => i.status === 'pending');
             if (stillPending.length > 0) {
-              processQueue(latest, cat);
+              setTimeout(() => processQueue(latest, cat), 0);
             } else {
               // All done — show summary toast
               const completed = latest.filter((i) => i.status === 'complete').length;
               const failed = latest.filter((i) => i.status === 'error').length;
 
               if (failed === 0 && completed > 0) {
-                toast.success(
-                  completed === 1
-                    ? 'Item added to your wardrobe'
-                    : `${completed} items added to your wardrobe`,
-                );
+                setTimeout(() => {
+                  toast.success(
+                    completed === 1
+                      ? 'Item added to your wardrobe'
+                      : `${completed} items added to your wardrobe`,
+                  );
+                }, 0);
               } else if (failed > 0 && completed > 0) {
-                toast.error(`${completed} uploaded, ${failed} failed. Tap to retry.`);
+                setTimeout(() => {
+                  toast.error(`${completed} uploaded, ${failed} failed. Tap to retry.`);
+                }, 0);
               }
             }
             return latest;
@@ -191,19 +195,15 @@ export function useWardrobeUpload() {
   /** Retry all failed uploads. */
   const retryAll = useCallback(() => {
     setItems((prev) => {
-      const failed = prev.filter((i) => i.status === 'error');
-      failed.forEach((item) => {
-        updateItem(item.id, { status: 'pending', error: undefined, progress: 0 });
-      });
-      setTimeout(() => {
-        setItems((latest) => {
-          processQueue(latest, category);
-          return latest;
-        });
-      }, 0);
-      return prev;
+      const updated = prev.map((item) =>
+        item.status === 'error'
+          ? { ...item, status: 'pending', error: undefined, progress: 0 }
+          : item
+      );
+      setTimeout(() => processQueue(updated, category), 0);
+      return updated;
     });
-  }, [category, processQueue, updateItem]);
+  }, [category, processQueue]);
 
   /** Clear all completed items from the list. */
   const clearCompleted = useCallback(() => {

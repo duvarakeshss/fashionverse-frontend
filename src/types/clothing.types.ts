@@ -17,6 +17,7 @@ export interface WardrobeItem {
   user_id: number;
   category: string;
   image_path: string;
+  image_url: string;  // Fully resolved public URL — set by backend
   brand: string | null;
   notes: string | null;
   created_at: string;

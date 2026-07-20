@@ -1,4 +1,4 @@
-import { useMemo, useCallback, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/api/query-keys';
 import { CACHE_TIMES } from '@/constants/api';
@@ -22,6 +22,7 @@ function outfitDetailToWardrobeItem(detail: OutfitItemDetail): WardrobeItem {
     user_id: 0, // not available from outfit response
     category: detail.category,
     image_path: detail.image_path,
+    image_url: detail.image_url ?? '',
     brand: detail.brand,
     notes: detail.notes,
     created_at: new Date().toISOString(),

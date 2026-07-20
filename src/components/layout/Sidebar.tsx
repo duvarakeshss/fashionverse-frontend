@@ -10,10 +10,13 @@ import {
   Settings,
   HelpCircle,
   ChevronLeft,
+  LogOut,
 } from 'lucide-react';
 import { useState } from 'react';
 import { ROUTES } from '@/constants/routes';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/contexts/auth.context';
+
 
 interface SidebarLink {
   label: string;
@@ -42,6 +45,7 @@ const bottomLinks: SidebarLink[] = [
  */
 export function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const { logout } = useAuth();
 
   return (
     <motion.aside
@@ -116,6 +120,19 @@ export function Sidebar() {
             {!isCollapsed && <span>{link.label}</span>}
           </NavLink>
         ))}
+
+        <button
+          onClick={logout}
+          className={cn(
+            'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all',
+            'text-muted hover:bg-surface hover:text-red-500 hover:text-foreground',
+            isCollapsed && 'justify-center px-2',
+          )}
+          title={isCollapsed ? 'Log Out' : undefined}
+        >
+          <LogOut className="h-5 w-5 shrink-0" />
+          {!isCollapsed && <span>Log Out</span>}
+        </button>
       </div>
     </motion.aside>
   );
